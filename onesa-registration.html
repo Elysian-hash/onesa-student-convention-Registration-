@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONES A Student Convention Registration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500&display=swap');
+        body { font-family: 'Roboto', sans-serif; }
+        .title-font { font-family: 'Playfair Display', serif; }
+        .certificate {
+            background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+            border: 12px solid #1e40af;
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+        .seal {
+            border: 6px double #b91c1c;
+            border-radius: 50%;
+            padding: 20px;
+            text-align: center;
+            font-weight: bold;
+            color: #b91c1c;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-900 to-indigo-900 min-h-screen">
+    <div class="max-w-4xl mx-auto p-6">
+        <!-- Header -->
+        <div class="text-center mb-10 text-white">
+            <h1 class="title-font text-5xl font-bold mb-2 tracking-tight">ONES A</h1>
+            <p class="text-2xl opacity-90">Student Convention Registration</p>
+        </div>
+
+        <!-- Registration Form -->
+        <div id="registration-form" class="bg-white rounded-3xl shadow-2xl p-10">
+            <h2 class="text-3xl font-semibold text-center text-gray-800 mb-8">Register for ONESA Student Convention</h2>
+            
+            <form id="regForm" class="space-y-6">
+                <!-- Fields same as before -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Full Name <span class="text-red-500">*</span></label>
+                        <input type="text" id="fullName" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email Address <span class="text-red-500">*</span></label>
+                        <input type="email" id="email" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div><label class="block text-sm font-medium text-gray-700 mb-1">Course / Discipline <span class="text-red-500">*</span></label>
+                        <input type="text" id="course" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
+                    <div><label class="block text-sm font-medium text-gray-700 mb-1">Faculty <span class="text-red-500">*</span></label>
+                        <input type="text" id="faculty" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div><label class="block text-sm font-medium text-gray-700 mb-1">Clan <span class="text-red-500">*</span></label>
+                        <input type="text" id="clan" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
+                    <div><label class="block text-sm font-medium text-gray-700 mb-1">LGA <span class="text-red-500">*</span></label>
+                        <input type="text" id="lga" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+                        <input type="date" id="regDate" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Student ID (Optional)</label>
+                        <input type="text" id="studentId" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold py-4 rounded-2xl text-lg">
+                    Register & Generate Certificate
+                </button>
+            </form>
+        </div>
+
+        <!-- Certificate -->
+        <div id="certificate-section" class="hidden mt-10">
+            <div class="flex flex-wrap gap-4 justify-between items-center mb-6">
+                <h2 class="text-3xl font-semibold text-white">Congratulations! 🎉</h2>
+                <div class="flex gap-3">
+                    <button onclick="downloadCertificate()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-2xl font-medium flex items-center gap-2">
+                        <i class="fas fa-download"></i> Download PDF
+                    </button>
+                    <button onclick="sendEmail()" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-2xl font-medium flex items-center gap-2">
+                        <i class="fas fa-envelope"></i> Send via Email
+                    </button>
+                </div>
+            </div>
+
+            <div id="certificate" class="certificate mx-auto max-w-3xl p-16 bg-white rounded-3xl relative">
+                <!-- Certificate content same as previous version -->
+                <div class="absolute top-8 right-8 text-xs text-gray-500">
+                    <div class="seal">OFFICIALLY SEALED</div>
+                </div>
+                <div class="text-center">
+                    <h1 class="title-font text-6xl text-blue-900 mb-2">ONES A</h1>
+                    <p class="text-amber-600 text-xl font-medium">Student Convention 2026</p>
+                    <div class="my-10 border-t-4 border-dashed border-blue-900"></div>
+                    <p class="text-2xl text-gray-700">This is to certify that</p>
+                    <h2 id="cert-name" class="title-font text-5xl font-bold text-blue-950 my-6"></h2>
+                    <p class="text-xl text-gray-700">has been duly registered as a participant of</p>
+                    <p class="text-3xl font-semibold text-blue-800 my-4">ONES A STUDENT CONVENTION</p>
+                    
+                    <div class="grid grid-cols-2 gap-8 text-left my-12 text-lg">
+                        <div><span class="font-medium text-gray-500">Course:</span><br><span id="cert-course" class="font-semibold"></span></div>
+                        <div><span class="font-medium text-gray-500">Faculty:</span><br><span id="cert-faculty" class="font-semibold"></span></div>
+                        <div><span class="font-medium text-gray-500">Clan:</span><br><span id="cert-clan" class="font-semibold"></span></div>
+                        <div><span class="font-medium text-gray-500">LGA:</span><br><span id="cert-lga" class="font-semibold"></span></div>
+                    </div>
+                    <div class="text-center my-8">
+                        <span class="font-medium text-gray-500">Email:</span><br>
+                        <span id="cert-email" class="font-semibold text-blue-700"></span>
+                    </div>
+                    <div class="flex justify-between items-end text-sm">
+                        <div><div class="h-px w-40 bg-gray-400 mb-1"></div><p class="font-medium">Convention Coordinator</p></div>
+                        <div class="text-center"><p id="cert-date" class="font-medium"></p><p class="text-xs text-gray-500">Date</p></div>
+                        <div class="text-right"><p id="cert-id" class="font-mono text-lg font-bold"></p><p class="text-xs text-gray-500">Registration ID</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-8">
+                <button onclick="restart()" class="text-white hover:text-blue-200">← Register Another Participant</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentParticipant = {};
+
+        document.getElementById('regForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            currentParticipant = {
+                fullName: document.getElementById('fullName').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                course: document.getElementById('course').value.trim(),
+                faculty: document.getElementById('faculty').value.trim(),
+                clan: document.getElementById('clan').value.trim(),
+                lga: document.getElementById('lga').value.trim(),
+                studentId: document.getElementById('studentId').value.trim() || "ONES A-" + Math.floor(100000 + Math.random() * 900000),
+                regDate: document.getElementById('regDate').value
+            };
+
+            // Populate certificate
+            document.getElementById('cert-name').textContent = currentParticipant.fullName.toUpperCase();
+            document.getElementById('cert-email').textContent = currentParticipant.email;
+            document.getElementById('cert-course').textContent = currentParticipant.course;
+            document.getElementById('cert-faculty').textContent = currentParticipant.faculty;
+            document.getElementById('cert-clan').textContent = currentParticipant.clan;
+            document.getElementById('cert-lga').textContent = currentParticipant.lga;
+            document.getElementById('cert-id').textContent = currentParticipant.studentId;
+            document.getElementById('cert-date').textContent = new Date(currentParticipant.regDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+            document.getElementById('registration-form').classList.add('hidden');
+            document.getElementById('certificate-section').classList.remove('hidden');
+        });
+
+        function sendEmail() {
+            const subj = `ONES A Student Convention Certificate - ${currentParticipant.fullName}`;
+            const body = `Dear ${currentParticipant.fullName},\n\n` +
+                        `Congratulations! You have been successfully registered for the ONESA Student Convention.\n\n` +
+                        `Certificate Details:\n` +
+                        `• Full Name: ${currentParticipant.fullName}\n` +
+                        `• Email: ${currentParticipant.email}\n` +
+                        `• Course: ${currentParticipant.course}\n` +
+                        `• Faculty: ${currentParticipant.faculty}\n` +
+                        `• Clan: ${currentParticipant.clan}\n` +
+                        `• LGA: ${currentParticipant.lga}\n` +
+                        `• Registration ID: ${currentParticipant.studentId}\n` +
+                        `• Date: ${new Date(currentParticipant.regDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}\n\n` +
+                        `Please find your official certificate attached (or print the certificate displayed on the website).\n\n` +
+                        `Best regards,\nONES A Student Convention Team`;
+
+            const mailtoLink = `mailto:\( {currentParticipant.email}?subject= \){encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+            window.location.href = mailtoLink;
+        }
+
+        function downloadCertificate() {
+            alert("Use Ctrl + P (or Cmd + P) → Save as PDF to download the certificate.");
+            window.print();
+        }
+
+        function restart() {
+            document.getElementById('regForm').reset();
+            document.getElementById('registration-form').classList.remove('hidden');
+            document.getElementById('certificate-section').classList.add('hidden');
+        }
+
+        // Default date
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('regDate').value = new Date().toISOString().split('T')[0];
+        });
+    </script>
+</body>
+</html>
